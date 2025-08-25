@@ -1,0 +1,2312 @@
+/* 茶叶和竹子配色方案 */
+:root {
+    --tea-green: #87A96B;
+    --bamboo-green: #6B8E5A;
+    --dark-tea: #5D7A47;
+    --light-tea: #A8C085;
+    --cream: #F5F3E7;
+    --warm-white: #FEFCF3;
+    --text-dark: #2C3E2D;
+    --text-light: #4A5D4E;
+    --accent-brown: #8B7355;
+    --shadow: rgba(45, 62, 45, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+    background: linear-gradient(135deg, var(--warm-white) 0%, var(--cream) 100%);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* 应用容器布局 */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* 左侧菜单栏 */
+.sidebar {
+    width: 300px;
+    background: var(--warm-white);
+    border-right: 1px solid var(--light-tea);
+    box-shadow: 2px 0 8px var(--shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--light-tea);
+    background: var(--tea-green);
+    color: white;
+}
+
+.sidebar-header h3 {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.sidebar-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-icon {
+    padding: 6px 8px;
+    border: none;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    cursor: pointer;
+    font-size: 11px;
+    transition: all 0.2s ease;
+    min-width: 36px;
+    height: 32px;
+}
+
+.btn-icon:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* 文件夹名称输入框样式 */
+.folder-name-input {
+    margin: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 10px;
+    animation: slideDown 0.3s ease;
+}
+
+.folder-name-input input {
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    margin-bottom: 8px;
+    box-sizing: border-box;
+}
+
+.folder-name-input input::placeholder {
+    color: rgba(51, 51, 51, 0.6);
+}
+
+/* 文件夹重命名输入框样式 */
+.folder-rename-input {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    margin: 2px 0;
+}
+
+.folder-rename-input input {
+    padding: 4px 6px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    font-size: 10px;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.folder-rename-input input::placeholder {
+    color: rgba(51, 51, 51, 0.6);
+}
+
+/* 版本历史样式 */
+.version-history {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.version-history h4 {
+    margin: 0 0 15px 0;
+    color: #fff;
+    font-size: 16px;
+}
+
+.version-list {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.version-item {
+    padding: 12px;
+    margin-bottom: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    border-left: 3px solid #4CAF50;
+    transition: all 0.2s ease;
+}
+
+.version-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateX(2px);
+}
+
+.version-item.current {
+    border-left-color: #2196F3;
+    background: rgba(33, 150, 243, 0.1);
+}
+
+.version-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.version-id {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #888;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.version-date {
+    font-size: 13px;
+    color: #ccc;
+}
+
+.version-actions {
+    margin-top: 8px;
+}
+
+.version-actions .btn-restore {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.version-actions .btn-restore:hover {
+    background: #45a049;
+}
+
+.version-actions .btn-restore:disabled {
+    background: #666;
+    cursor: not-allowed;
+}
+
+.btn-info {
+    background: #2196F3;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.btn-info:hover {
+    background: #1976D2;
+}
+
+.loading {
+    text-align: center;
+    color: #888;
+    font-style: italic;
+    padding: 20px;
+}
+
+.no-versions {
+    text-align: center;
+    color: #888;
+    padding: 20px;
+}
+
+/* 版本变化详情样式 */
+.version-changes {
+    margin-top: 10px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #007bff;
+}
+
+.changes-summary {
+    font-size: 14px;
+}
+
+.change-section {
+    margin-bottom: 15px;
+}
+
+.change-title {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.change-title.added {
+    color: #28a745;
+}
+
+.change-title.removed {
+    color: #dc3545;
+}
+
+.change-title.modified {
+    color: #ffc107;
+}
+
+.change-item {
+    padding: 6px 12px;
+    margin: 4px 0;
+    border-radius: 4px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.change-item.added {
+    background: #d4edda;
+    color: #155724;
+    border-left: 3px solid #28a745;
+}
+
+.change-item.removed {
+    background: #f8d7da;
+    color: #721c24;
+    border-left: 3px solid #dc3545;
+}
+
+.change-item.modified {
+    background: #fff3cd;
+    color: #856404;
+    border-left: 3px solid #ffc107;
+}
+
+.change-detail {
+    margin: 2px 0;
+    padding-left: 10px;
+}
+
+.no-changes {
+    text-align: center;
+    color: #6c757d;
+    font-style: italic;
+    padding: 20px;
+}
+
+.error {
+    color: #dc3545;
+    text-align: center;
+    padding: 10px;
+    background: #f8d7da;
+    border-radius: 4px;
+    border: 1px solid #f5c6cb;
+}
+
+.input-actions {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+}
+
+.btn-confirm, .btn-cancel {
+    padding: 4px 12px;
+    border: none;
+    border-radius: 3px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-confirm {
+    background: #007bff;
+    color: white;
+}
+
+.btn-confirm:hover {
+    background: #0056b3;
+}
+
+.btn-cancel {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-cancel:hover {
+    background: #545b62;
+}
+
+/* 新建句子表单 */
+.add-sentence-form {
+    margin: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.form-header h4 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+}
+
+.btn-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    transition: background 0.2s ease;
+}
+
+.btn-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.form-content {
+    padding: 12px;
+}
+
+.form-content textarea {
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    padding: 8px;
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    resize: vertical;
+    margin-bottom: 8px;
+    box-sizing: border-box;
+}
+
+.form-content textarea::placeholder {
+    color: rgba(51, 51, 51, 0.6);
+}
+
+.form-content select {
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+
+.form-actions {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+}
+
+.btn-primary {
+    background: var(--tea-green);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: var(--dark-tea);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* 文件夹树 */
+.folder-tree {
+    flex: 1;
+    padding: 8px;
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+}
+
+.folder-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+    margin: 2px 0;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    font-weight: 500;
+    font-size: 11px;
+    color: var(--dark-tea);
+    background: rgba(255, 255, 255, 0.1);
+    border-left: 3px solid var(--tea-green);
+}
+
+.folder-item:hover {
+    background: var(--cream);
+    transform: translateX(2px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.folder-item.active {
+    background: var(--light-tea);
+    color: var(--text-dark);
+    border-left-color: var(--dark-tea);
+}
+
+.sentence-item {
+    display: flex;
+    align-items: center;
+    padding: 5px 10px 5px 28px;
+    margin: 1px 0 1px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    font-size: 10px;
+    color: var(--text-light);
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 2px solid transparent;
+    position: relative;
+}
+
+.sidebar-sentence-text {
+    font-size: 10px;
+    line-height: 1.2;
+    color: var(--text-light);
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    word-break: break-word;
+}
+
+.sentence-item[draggable="true"] {
+    cursor: grab;
+}
+
+.sentence-item[draggable="true"]:active {
+    cursor: grabbing;
+}
+
+.sentence-item::before {
+    content: '';
+    position: absolute;
+    left: -16px;
+    top: 50%;
+    width: 12px;
+    height: 1px;
+    background: rgba(139, 69, 19, 0.3);
+    transform: translateY(-50%);
+}
+
+.sentence-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-left-color: var(--tea-green);
+    transform: translateX(2px);
+}
+
+.sentence-item.active {
+    background: var(--light-tea);
+    color: var(--text-dark);
+    border-left-color: var(--dark-tea);
+}
+
+.folder-icon {
+    margin-right: 8px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.drag-handle {
+    margin-right: 4px;
+    font-size: 10px;
+    color: var(--text-light);
+    opacity: 0.4;
+    cursor: grab;
+    user-select: none;
+    transition: opacity 0.2s ease;
+}
+
+.drag-handle:hover {
+    opacity: 0.8;
+}
+
+.sentence-icon {
+    margin-right: 6px;
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+.folder-container {
+    margin-bottom: 8px;
+}
+
+.folder-count {
+    margin-left: 8px;
+    font-size: 11px;
+    color: var(--text-light);
+    opacity: 0.7;
+    font-weight: normal;
+}
+
+.folder-content {
+    margin-top: 4px;
+    border-left: 1px solid rgba(139, 69, 19, 0.2);
+    margin-left: 8px;
+    padding-left: 8px;
+}
+
+.folder-actions {
+    margin-left: auto;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    display: flex;
+    gap: 4px;
+}
+
+.folder-item:hover .folder-actions,
+.sentence-item:hover .folder-actions {
+    opacity: 1;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px 3px;
+    margin: 0 1px;
+    border-radius: 2px;
+    font-size: 11px;
+    color: var(--text-light);
+    min-width: 20px;
+    height: 20px;
+}
+
+.action-btn:hover {
+    background: var(--tea-green);
+    color: white;
+}
+
+/* 主内容区域 */
+.main-content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* 工具栏 */
+.toolbar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 30px;
+    padding: 12px;
+    background: var(--warm-white);
+    border-radius: 6px;
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.btn-primary, .btn-secondary, .btn-export {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background: var(--tea-green);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--dark-tea);
+}
+
+.btn-secondary {
+    background: var(--light-tea);
+    color: var(--text-dark);
+}
+
+.btn-secondary:hover {
+    background: var(--tea-green);
+    color: white;
+}
+
+.btn-export {
+    background: var(--accent-brown);
+    color: white;
+    margin-left: auto;
+}
+
+.btn-export:hover {
+    background: #6D5A42;
+}
+
+/* 句子显示区域 */
+.sentence-container {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0;
+}
+
+.sentence-display {
+    background: var(--warm-white);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px var(--shadow);
+    min-width: 600px;
+    text-align: center;
+}
+
+.sentence-text {
+    font-size: 14px;
+    line-height: 2;
+    letter-spacing: 0.5px;
+    color: var(--text-dark);
+    user-select: text;
+    cursor: text;
+}
+
+.main-sentence-text {
+    font-size: 18px;
+    line-height: 2;
+    letter-spacing: 0.5px;
+    color: var(--text-dark);
+    user-select: text;
+    cursor: text;
+}
+
+/* 语法成分标记样式 */
+.mark-subject { background: rgba(255, 99, 132, 0.3); padding: 2px 4px; border-radius: 3px; margin: 0 1px; } /* 红色 - 主语 */
+.mark-predicate { background: rgba(54, 162, 235, 0.3); padding: 2px 4px; border-radius: 3px; margin: 0 1px; } /* 蓝色 - 谓语 */
+.mark-object { background: rgba(255, 205, 86, 0.3); padding: 2px 4px; border-radius: 3px; margin: 0 1px; } /* 黄色 - 宾语 */
+.mark-complement { background: rgba(75, 192, 192, 0.3); padding: 2px 4px; border-radius: 3px; margin: 0 1px; } /* 青色 - 补语 */
+.mark-adverbial { background: rgba(153, 102, 255, 0.3); padding: 2px 4px; border-radius: 3px; margin: 0 1px; } /* 紫色 - 连用修饰语 */
+.mark-adnominal { background: rgba(255, 159, 64, 0.3); padding: 2px 4px; border-radius: 3px; margin: 0 1px; } /* 橙色 - 连体修饰语 */
+.mark-adverb { background: rgba(199, 199, 199, 0.3); padding: 2px 4px; border-radius: 3px; margin: 0 1px; } /* 灰色 - 状语 */
+.mark-particle { background: rgba(255, 99, 255, 0.3); border: 1px solid #ff63ff; padding: 2px 4px; border-radius: 3px; margin: 0 1px; } /* 粉色 - 助词 */
+
+/* 词法成分标记样式 - 调整颜色避免冲突 */
+.mark-noun { background: rgba(46, 204, 113, 0.3); padding: 2px 4px; border-radius: 3px; margin: 0 1px; } /* 绿色 - 名词 */
+.mark-verb { background: rgba(231, 76, 60, 0.4); border: 1px solid rgba(231, 76, 60, 0.6); padding: 2px 4px; border-radius: 3px; margin: 0 1px; } /* 深红色带边框 - 动词 */
+.mark-adjective { background: rgba(52, 152, 219, 0.4); border: 1px solid rgba(52, 152, 219, 0.6); padding: 2px 4px; border-radius: 3px; margin: 0 1px; } /* 深蓝色带边框 - 形容词 */
+.mark-na-adjective { background: rgba(155, 89, 182, 0.3); padding: 2px 4px; border-radius: 3px; margin: 0 1px; } /* 紫色 - 形容动词 */
+.mark-adverb-lex { background: rgba(241, 196, 15, 0.4); border: 1px solid rgba(241, 196, 15, 0.6); padding: 2px 4px; border-radius: 3px; margin: 0 1px; } /* 深黄色带边框 - 副词 */
+.mark-conjunction { background: rgba(230, 126, 34, 0.3); padding: 2px 4px; border-radius: 3px; margin: 0 1px; } /* 橙色 - 接续词 */
+.mark-interjection { background: rgba(26, 188, 156, 0.3); padding: 2px 4px; border-radius: 3px; margin: 0 1px; } /* 青绿色 - 感动词 */
+.mark-auxiliary { background: rgba(149, 165, 166, 0.4); border: 1px solid rgba(149, 165, 166, 0.6); padding: 2px 4px; border-radius: 3px; margin: 0 1px; } /* 深灰色带边框 - 助动词 */
+.mark-grammar-word { background: rgba(142, 68, 173, 0.3); padding: 2px 4px; border-radius: 3px; margin: 0 1px; } /* 深紫色 - 语法词 */
+
+/* 小句标记样式 */
+.clause-primary { border-bottom: 3px solid #ff6384; padding-bottom: 2px; } /* 红色 - 主句 */
+.clause-secondary { border-bottom: 3px solid #36a2eb; padding-bottom: 2px; } /* 蓝色 - 从属句 */
+.clause-tertiary { border-bottom: 3px solid #ffcd56; padding-bottom: 2px; } /* 黄色 - 连体修饰句 */
+.clause-quaternary { border-bottom: 3px solid #4bc0c0; padding-bottom: 2px; } /* 青色 - 连用修饰句 */
+.clause-quinary { border-bottom: 3px solid #9966ff; padding-bottom: 2px; } /* 紫色 - 条件句 */
+.clause-senary { border-bottom: 3px solid #ff9f40; padding-bottom: 2px; } /* 橙色 - 理由句 */
+
+/* 标记工具栏 */
+.marking-toolbar {
+    background: var(--cream);
+    padding: 16px;
+    border-radius: 6px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.grammar-marks, .lexical-marks, .clause-marks {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.clause-marks {
+    margin-bottom: 0;
+}
+
+.toolbar-label {
+    font-size: 12px;
+    color: var(--text-light);
+    font-weight: 500;
+    margin-right: 8px;
+    min-width: 60px;
+}
+
+.mark-btn, .clause-btn, .clear-btn {
+    padding: 4px 8px;
+    border: 1px solid var(--tea-green);
+    background: var(--warm-white);
+    color: var(--text-dark);
+    border-radius: 3px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mark-btn:hover, .clause-btn:hover {
+    background: var(--tea-green);
+    color: white;
+}
+
+.clear-btn {
+    background: var(--accent-brown);
+    color: white;
+    border-color: var(--accent-brown);
+    margin-left: 12px;
+}
+
+.clear-btn:hover {
+    background: #6D5A42;
+}
+
+/* 输入区域 */
+.input-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    background: var(--warm-white);
+    padding: 16px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.rich-editor {
+    min-height: 120px;
+    padding: 12px;
+    border: 1px solid var(--light-tea);
+    border-radius: 4px;
+    background: var(--warm-white);
+    font-size: 14px;
+    line-height: 1.5;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.rich-editor:focus {
+    border-color: var(--tea-green);
+}
+
+.rich-editor[placeholder]:empty:before {
+    content: attr(placeholder);
+    color: var(--text-light);
+    opacity: 0.6;
+}
+
+/* 句子列表 */
+.sentence-list {
+    background: var(--warm-white);
+    padding: 16px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.sentence-list h3 {
+    font-size: 16px;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.sentence-list ul {
+    list-style: none;
+}
+
+.sentence-list li {
+    padding: 8px 12px;
+    margin-bottom: 4px;
+    background: var(--cream);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    font-size: 14px;
+    line-height: 1.5;
+    border-left: 3px solid var(--tea-green);
+}
+
+.sentence-list li:hover {
+    background: var(--light-tea);
+}
+
+.sentence-list li.active {
+    background: var(--tea-green);
+    color: white;
+}
+
+/* 模态框 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background: var(--warm-white);
+    margin: 5% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 800px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.close {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-light);
+}
+
+.close:hover {
+    color: var(--text-dark);
+}
+
+/* 导出选项 */
+.export-options {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 15px 0 20px 0;
+    padding: 12px;
+    background: var(--cream);
+    border-radius: 6px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--light-tea);
+}
+
+.export-options label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.export-options input[type="radio"] {
+    margin: 0;
+}
+
+.export-preview {
+    background: white;
+    padding: 30px;
+    border-radius: 6px;
+    margin: 20px 0;
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+/* 长图模式样式 - 基于主流手机宽度分辨率 */
+.export-preview.long-mode {
+    max-width: 430px;
+    margin: 20px auto;
+    padding: 40px 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.export-preview.long-mode .export-content {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.export-preview.long-mode .vocabulary-grammar {
+    display: flex;
+    flex-direction: column !important;
+    gap: 20px !important;
+}
+
+/* 导出卡片样式 */
+.export-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border: none;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08);
+    page-break-inside: avoid;
+    position: relative;
+    overflow: hidden;
+}
+
+.export-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--tea-green), var(--bamboo-green), var(--dark-tea));
+}
+
+.export-card .card-header {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    text-align: center;
+    position: relative;
+}
+
+.export-card .card-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: var(--tea-green);
+    border-radius: 1px;
+}
+
+.export-card .card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.export-card .sentence-section {
+    background: linear-gradient(135deg, var(--cream) 0%, var(--warm-white) 100%);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid rgba(135, 169, 107, 0.2);
+    position: relative;
+}
+
+.export-card .section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark-tea);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.export-card .section-title::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    background: var(--tea-green);
+    border-radius: 50%;
+}
+
+.export-card .sentence-text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--text-dark);
+    font-weight: 500;
+    text-align: center;
+    margin: 0;
+}
+
+.export-card .notes-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.export-card .vocabulary,
+.export-card .grammar {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-dark);
+    padding: 16px;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.export-card .vocabulary {
+    border-left: 4px solid #3498db;
+}
+
+.export-card .grammar {
+    border-left: 4px solid #2ecc71;
+}
+
+.export-card .vocabulary .section-title {
+    color: #3498db;
+}
+
+.export-card .grammar .section-title {
+    color: #2ecc71;
+}
+
+@media (max-width: 600px) {
+    .export-card .notes-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 长图样式 */
+.long-image {
+    background: white;
+    padding: 40px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.long-image h2 {
+    text-align: center;
+    color: var(--dark-tea);
+    font-size: 28px;
+    margin-bottom: 40px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid var(--tea-green);
+}
+
+.sentence-block {
+    margin-bottom: 40px;
+    padding: 25px;
+    background: #fafafa;
+    border-radius: 10px;
+    border-left: 5px solid var(--tea-green);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.sentence-block h3 {
+    color: var(--dark-tea);
+    font-size: 20px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.sentence-block .sentence {
+    font-size: 20px;
+    line-height: 1.8;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    font-weight: 500;
+}
+
+.sentence-block .notes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.sentence-block .vocabulary-notes,
+.sentence-block .grammar-notes {
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.sentence-block .vocabulary-notes {
+    border-left: 4px solid #007bff;
+}
+
+.sentence-block .grammar-notes {
+    border-left: 4px solid #28a745;
+}
+
+.sentence-block .vocabulary-notes strong,
+.sentence-block .grammar-notes strong {
+    color: var(--dark-tea);
+    font-size: 16px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* 响应式设计 */
+@media (max-width: 600px) {
+    .sentence-block .notes {
+        grid-template-columns: 1fr;
+    }
+    
+    .long-image {
+        padding: 20px;
+    }
+    
+    .long-image h2 {
+        font-size: 24px;
+    }
+    
+    .sentence-block .sentence {
+        font-size: 18px;
+    }
+}
+
+/* 选中文本样式 */
+::selection {
+    background: var(--light-tea);
+    color: var(--text-dark);
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.sentence-display {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.marked-word:hover {
+    animation: pulse 0.3s ease-in-out;
+    box-shadow: 0 2px 8px rgba(135, 169, 107, 0.3);
+}
+
+.clause-underline:hover {
+    transform: translateY(-1px);
+    transition: transform 0.2s ease;
+}
+
+/* 工具提示 */
+.marked-word::after {
+    content: attr(title);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text-dark);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+.marked-word:hover::after {
+    opacity: 1;
+}
+
+/* 选择状态指示 - 使用浏览器默认选择样式 */
+::selection {
+    background: rgba(135, 169, 107, 0.3);
+    color: inherit;
+}
+
+::-moz-selection {
+    background: rgba(135, 169, 107, 0.3);
+    color: inherit;
+}
+
+/* 加载状态 */
+.loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(135, 169, 107, 0.3), transparent);
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* 成功提示 */
+.success-message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--tea-green);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    box-shadow: 0 4px 16px var(--shadow);
+    animation: slideIn 0.3s ease-out;
+    z-index: 1001;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* 云同步模态框样式 */
+.cloud-sync-content {
+    max-width: 500px;
+}
+
+.sync-status {
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    border-left: 4px solid #28a745;
+}
+
+.sync-status.disconnected {
+    border-left-color: #dc3545;
+}
+
+.sync-status.syncing {
+    border-left-color: #ffc107;
+}
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #333;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.input-group small {
+    display: block;
+    margin-top: 4px;
+    color: #666;
+    font-size: 12px;
+}
+
+.input-group small a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.input-group small a:hover {
+    text-decoration: underline;
+}
+
+.sync-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.sync-actions button {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: #007bff;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #0056b3;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #545b62;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+}
+
+.btn-copy {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    cursor: pointer;
+    margin-left: 8px;
+}
+
+.btn-copy:hover {
+    background: #218838;
+}
+
+.sync-info {
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+.sync-info p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.sync-info code {
+    background: #e9ecef;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: #495057;
+}
+
+/* 手机优化的长图样式 */
+.mobile-optimized {
+    max-width: 430px !important;
+    padding: 0 !important;
+    background: #f8f9fa;
+    border-radius: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow: hidden;
+}
+
+.mobile-header {
+    text-align: center;
+    margin-bottom: 0;
+    padding: 20px 15px;
+    background: white;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.mobile-header h2 {
+    margin: 0 0 8px 0;
+    font-size: 20px;
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+.sentence-number {
+    font-size: 13px;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.mobile-sentence-block {
+    margin-bottom: 0;
+}
+
+.mobile-section {
+    background: white;
+    margin-bottom: 0;
+    border-radius: 0;
+    overflow: hidden;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.mobile-section-title {
+    background: #f8f9fa;
+    color: #495057;
+    padding: 12px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+    border-bottom: 1px solid #e9ecef;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+}
+
+.mobile-section-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: #dee2e6;
+}
+
+.mobile-section:nth-child(1) .mobile-section-title::before {
+    background: #fd7e14; /* 橙色 - 原句 */
+}
+
+.mobile-section:nth-child(2) .mobile-section-title::before {
+    background: #20c997; /* 青色 - 标记分析 */
+}
+
+.mobile-section:nth-child(3) .mobile-section-title::before {
+    background: #6f42c1; /* 紫色 - 单词笔记 */
+}
+
+.mobile-section:nth-child(4) .mobile-section-title::before {
+    background: #e83e8c; /* 粉色 - 语法笔记 */
+}
+
+.mobile-original-sentence {
+    padding: 25px 20px;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #2c3e50;
+    font-weight: 500;
+    text-align: center;
+    background: white;
+}
+
+.mobile-marked-sentence {
+    padding: 25px 20px;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #2c3e50;
+    text-align: center;
+    background: white;
+}
+
+.mobile-vocabulary {
+    padding: 20px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #495057;
+    background: white;
+}
+
+/* 长图模式下的vocabulary样式 */
+.mobile-vocabulary .export-vocabulary-table {
+    margin: 0;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.mobile-vocabulary .export-vocab-item {
+    margin-bottom: 12px;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border-left: 3px solid var(--tea-green);
+    box-shadow: none;
+}
+
+.mobile-vocabulary .export-vocab-item:last-child {
+    margin-bottom: 0;
+}
+
+.mobile-vocabulary .export-vocab-line {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 3px;
+}
+
+.mobile-vocabulary .export-vocab-kanji {
+    font-weight: 700;
+    color: #2c3e50;
+    font-size: 1.1em;
+}
+
+.mobile-vocabulary .export-vocab-kana {
+    color: #7f8c8d;
+    font-size: 0.9em;
+    font-style: italic;
+    margin-left: 6px;
+}
+
+.mobile-vocabulary .export-vocab-pos {
+    color: #e74c3c;
+    font-size: 0.8em;
+    font-weight: 600;
+    background: rgba(231, 76, 60, 0.1);
+    padding: 1px 4px;
+    border-radius: 3px;
+    margin-left: 6px;
+}
+
+.mobile-vocabulary .export-vocab-translation {
+    color: #27ae60;
+    font-weight: 500;
+    margin-left: 6px;
+}
+
+.mobile-vocabulary .export-vocab-memory {
+    margin-top: 6px;
+    font-size: 0.85em;
+    color: #8e44ad;
+    font-style: italic;
+    background: rgba(142, 68, 173, 0.1);
+    padding: 4px 6px;
+    border-radius: 3px;
+    border-left: 2px solid #8e44ad;
+}
+
+.mobile-grammar {
+    padding: 20px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #495057;
+    background: white;
+}
+
+.mobile-tips {
+    background: white !important;
+    border-bottom: none !important;
+}
+
+.mobile-tips .mobile-section-title {
+    background: #f8f9fa;
+    color: #495057;
+}
+
+.mobile-tip-content {
+    padding: 15px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #6c757d;
+    background: white;
+}
+
+.mobile-footer {
+    padding: 15px;
+    background: #f8f9fa;
+    text-align: center;
+    border-top: 1px solid #e9ecef;
+}
+
+.creation-time {
+    font-size: 12px;
+    color: #6c757d;
+    margin-bottom: 5px;
+}
+
+.app-signature {
+    font-size: 12px;
+    color: #adb5bd;
+    font-weight: 500;
+}
+
+.mobile-footer {
+    text-align: center;
+    padding: 15px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-top: 15px;
+}
+
+.creation-time {
+    font-size: 12px;
+    color: #7f8c8d;
+    margin-bottom: 5px;
+}
+
+.app-signature {
+    font-size: 13px;
+    color: #3498db;
+    font-weight: 500;
+}
+
+/* Vocabulary表格样式 */
+.vocabulary-container {
+    background: var(--warm-white);
+    border-radius: 12px;
+    border: 1px solid var(--light-tea);
+    overflow: hidden;
+    box-shadow: 0 4px 12px var(--shadow);
+    margin: 16px 0;
+}
+
+.vocabulary-header {
+    padding: 16px 20px;
+    background: linear-gradient(135deg, var(--tea-green), var(--bamboo-green));
+    border-bottom: 1px solid var(--dark-tea);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.vocabulary-header h3 {
+    color: var(--warm-white);
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.btn-add-word {
+    background: var(--warm-white);
+    color: var(--tea-green);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.btn-add-word:hover {
+    background: var(--cream);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.vocabulary-table {
+    max-height: 350px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--light-tea) var(--cream);
+}
+
+.vocabulary-table::-webkit-scrollbar {
+    width: 6px;
+}
+
+.vocabulary-table::-webkit-scrollbar-track {
+    background: var(--cream);
+}
+
+.vocabulary-table::-webkit-scrollbar-thumb {
+    background: var(--light-tea);
+    border-radius: 3px;
+}
+
+.vocabulary-word {
+    display: grid;
+    grid-template-columns: 1.2fr 1.2fr 0.8fr 1.5fr 1fr 40px;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--cream);
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.vocabulary-word:last-child {
+    border-bottom: none;
+}
+
+.vocabulary-word:hover {
+    background: linear-gradient(135deg, var(--cream), rgba(135, 169, 107, 0.05));
+    transform: translateX(2px);
+}
+
+.vocabulary-field {
+    position: relative;
+}
+
+.vocabulary-field input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--light-tea);
+    border-radius: 8px;
+    font-size: 14px;
+    background: var(--warm-white);
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+}
+
+.vocabulary-field input:focus {
+    outline: none;
+    border-color: var(--tea-green);
+    box-shadow: 0 0 0 3px rgba(135, 169, 107, 0.1);
+    background: white;
+}
+
+.vocabulary-field input::placeholder {
+    color: var(--text-light);
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.vocab-kanji {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.vocab-kana {
+    color: var(--accent-brown);
+    font-style: italic;
+}
+
+.vocab-pos {
+    color: var(--dark-tea);
+    font-size: 13px;
+}
+
+.vocab-translation {
+    color: var(--bamboo-green);
+    font-weight: 500;
+}
+
+.vocab-memory {
+    color: var(--text-light);
+    font-size: 13px;
+}
+
+.vocabulary-field-label {
+    position: absolute;
+    top: -10px;
+    left: 12px;
+    background: var(--warm-white);
+    padding: 2px 6px;
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 600;
+    border-radius: 4px;
+}
+
+.btn-remove-word {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(231, 76, 60, 0.3);
+}
+
+.btn-remove-word:hover {
+    background: linear-gradient(135deg, #c0392b, #a93226);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(231, 76, 60, 0.4);
+}
+
+/* 新的vocabulary列表样式 */
+.vocabulary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--light-tea);
+    background: var(--warm-white);
+    transition: all 0.3s ease;
+}
+
+.vocabulary-item:hover {
+    background: var(--cream);
+    transform: translateX(2px);
+}
+
+.vocabulary-item:last-child {
+    border-bottom: none;
+}
+
+.vocabulary-content {
+    flex: 1;
+    margin-right: 12px;
+}
+
+.vocab-main-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.vocab-kanji {
+    font-weight: 700;
+    color: var(--text-dark);
+    font-size: 16px;
+}
+
+.vocab-kana {
+    color: var(--text-light);
+    font-size: 14px;
+    font-style: italic;
+}
+
+.vocab-pos {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.vocab-translation {
+    color: var(--tea-green);
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.vocab-memory {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: rgba(142, 68, 173, 0.1);
+    border-left: 3px solid #8e44ad;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #8e44ad;
+    font-style: italic;
+}
+
+.vocabulary-actions {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.vocabulary-item.active .vocabulary-actions {
+    opacity: 1;
+    visibility: visible;
+}
+
+.vocab-edit-btn, .vocab-delete-btn {
+    background: none;
+    border: none;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+}
+
+.vocab-edit-btn {
+    background: linear-gradient(135deg, var(--bamboo-green), var(--tea-green));
+    color: white;
+}
+
+.vocab-edit-btn:hover {
+    background: linear-gradient(135deg, var(--tea-green), var(--dark-tea));
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(135, 169, 107, 0.3);
+}
+
+.vocab-delete-btn {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+}
+
+.vocab-delete-btn:hover {
+    background: linear-gradient(135deg, #c0392b, #a93226);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+}
+
+.vocabulary-empty {
+    padding: 50px 20px;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 15px;
+    background: linear-gradient(135deg, var(--cream), rgba(135, 169, 107, 0.05));
+}
+
+/* 单词编辑模态框样式 */
+.vocabulary-edit-modal {
+    max-width: 500px;
+    width: 90%;
+}
+
+.vocabulary-edit-modal .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--light-tea);
+    background: linear-gradient(135deg, var(--tea-green), var(--bamboo-green));
+    color: white;
+    border-radius: 12px 12px 0 0;
+}
+
+.vocabulary-edit-modal .modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.vocabulary-edit-modal .modal-header .close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+.vocabulary-edit-modal .modal-header .close:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.vocabulary-edit-modal .modal-body {
+    padding: 24px;
+}
+
+.vocabulary-edit-modal .form-group {
+    margin-bottom: 20px;
+}
+
+.vocabulary-edit-modal .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 14px;
+}
+
+.vocabulary-edit-modal .form-group input,
+.vocabulary-edit-modal .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--light-tea);
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    box-sizing: border-box;
+}
+
+.vocabulary-edit-modal .form-group input:focus,
+.vocabulary-edit-modal .form-group textarea:focus {
+    outline: none;
+    border-color: var(--tea-green);
+    box-shadow: 0 0 0 3px rgba(135, 169, 107, 0.1);
+    background: white;
+}
+
+.vocabulary-edit-modal .form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+    font-family: inherit;
+}
+
+.vocabulary-edit-modal .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 20px 24px;
+    border-top: 1px solid var(--light-tea);
+    background: var(--cream);
+    border-radius: 0 0 12px 12px;
+}
+
+.vocabulary-edit-modal .btn-secondary {
+    background: var(--warm-white);
+    color: var(--text-dark);
+    border: 2px solid var(--light-tea);
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.vocabulary-edit-modal .btn-secondary:hover {
+    background: var(--light-tea);
+    transform: translateY(-1px);
+}
+
+.vocabulary-edit-modal .btn-primary {
+    background: linear-gradient(135deg, var(--tea-green), var(--bamboo-green));
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(135, 169, 107, 0.3);
+}
+
+.vocabulary-edit-modal .btn-primary:hover {
+    background: linear-gradient(135deg, var(--bamboo-green), var(--dark-tea));
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(135, 169, 107, 0.4);
+}
+
+/* 导出vocabulary样式 */
+.export-vocabulary-table {
+    margin: 15px 0;
+    background: linear-gradient(135deg, var(--cream), rgba(135, 169, 107, 0.05));
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid var(--light-tea);
+}
+
+.export-vocab-item {
+    margin-bottom: 16px;
+    padding: 12px;
+    background: var(--warm-white);
+    border-radius: 8px;
+    border-left: 4px solid var(--tea-green);
+    box-shadow: 0 2px 4px rgba(135, 169, 107, 0.1);
+    transition: all 0.2s ease;
+}
+
+.export-vocab-item:hover {
+    transform: translateX(2px);
+    box-shadow: 0 4px 8px rgba(135, 169, 107, 0.15);
+}
+
+.export-vocab-item:last-child {
+    margin-bottom: 0;
+}
+
+.export-vocab-line {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 4px;
+}
+
+.export-vocab-kanji {
+    font-weight: 700;
+    color: var(--text-dark);
+    font-size: 1.1em;
+}
+
+.export-vocab-kana {
+    color: var(--accent-brown);
+    font-size: 0.95em;
+    font-style: italic;
+    margin-left: 8px;
+}
+
+.export-vocab-pos {
+    color: var(--dark-tea);
+    font-size: 0.85em;
+    font-weight: 600;
+    background: rgba(135, 169, 107, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+}
+
+.export-vocab-translation {
+    color: var(--bamboo-green);
+    font-weight: 500;
+    margin-left: 8px;
+}
+
+.export-vocab-memory {
+    margin-top: 8px;
+    font-size: 0.9em;
+    color: var(--text-light);
+    font-style: italic;
+    background: rgba(139, 115, 85, 0.1);
+    padding: 6px 8px;
+    border-radius: 4px;
+    border-left: 3px solid var(--accent-brown);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .input-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .sentence-display {
+        min-width: auto;
+        padding: 20px;
+    }
+    
+    .sentence-text {
+        font-size: 20px;
+    }
+    
+    .toolbar {
+        flex-wrap: wrap;
+    }
+    
+    .marking-toolbar {
+        padding: 12px;
+    }
+    
+    .grammar-marks, .clause-marks {
+        flex-wrap: wrap;
+    }
+    
+    .vocabulary-item {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+        margin-bottom: 8px;
+        border-radius: 8px;
+        border: 1px solid var(--light-tea);
+    }
+    
+    .vocabulary-content {
+        margin-right: 0;
+    }
+    
+    .vocab-main-line {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .vocab-kanji {
+        font-size: 18px;
+    }
+    
+    .vocab-kana {
+        font-size: 16px;
+    }
+    
+    .vocab-translation {
+        font-size: 15px;
+    }
+    
+    .vocabulary-actions {
+        justify-content: center;
+        gap: 12px;
+        margin-top: 8px;
+    }
+    
+    .vocab-edit-btn, .vocab-delete-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+}

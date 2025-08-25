@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日语学习工具</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 左侧菜单栏 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h3>文件管理</h3>
+                <div class="sidebar-actions">
+                    <button class="btn-icon" onclick="createFolder()" title="新建文件夹">📁+</button>
+                    <button class="btn-icon" onclick="addSentence()" title="添加句子">📝+</button>
+                </div>
+            </div>
+            <!-- 新建句子表单 -->
+            <div class="add-sentence-form" id="addSentenceForm" style="display: none;">
+                <div class="form-header">
+                    <h4>添加新句子</h4>
+                    <button class="btn-close" onclick="hideAddSentenceForm()">×</button>
+                </div>
+                <div class="form-content">
+                    <textarea id="newSentenceText" placeholder="请输入日语句子..." rows="2"></textarea>
+                    <select id="targetFolderSelect">
+                        <option value="0">默认文件夹</option>
+                    </select>
+                    <div class="form-actions">
+                        <button class="btn-primary" onclick="submitNewSentence()">添加</button>
+                        <button class="btn-secondary" onclick="hideAddSentenceForm()">取消</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="folder-tree" id="folderTree">
+                <!-- 文件夹和句子树结构 -->
+            </div>
+        </div>
+
+        <!-- 主内容区域 -->
+        <div class="main-content">
+            <!-- 工具栏 -->
+            <div class="toolbar">
+                <button class="btn-export" onclick="exportImage()">生成长图</button>
+                <button class="btn-secondary" onclick="exportJSON()" title="导出备份">导出备份</button>
+                <input type="file" id="importBackupFile" accept=".json" style="display: none;" onchange="importBackup()">
+                <button class="btn-secondary" onclick="document.getElementById('importBackupFile').click()" title="导入备份">导入备份</button>
+                <button class="btn-secondary" onclick="showCloudSyncModal()" title="云同步设置">☁️ 云同步</button>
+                <button class="btn-secondary" onclick="clearLocalStorage()" title="清除本地数据">清除数据</button>
+                <button class="btn-secondary" onclick="showKeyboardShortcuts()" title="查看快捷键">帮助</button>
+            </div>
+
+        <!-- 句子显示区域 -->
+        <div class="sentence-container">
+            <div class="sentence-display" id="sentenceDisplay">
+                <p class="main-sentence-text" id="sentenceText">请添加或导入句子开始学习</p>
+            </div>
+        </div>
+
+        <!-- 标记工具栏 -->
+        <div class="marking-toolbar">
+            <div class="grammar-marks">
+                <span class="toolbar-label">语法成分:</span>
+                <button class="mark-btn" data-type="subject">主語</button>
+                <button class="mark-btn" data-type="predicate">述語</button>
+                <button class="mark-btn" data-type="object">目的語</button>
+                <button class="mark-btn" data-type="complement">補語</button>
+                <button class="mark-btn" data-type="adverbial">連用修飾語</button>
+                <button class="mark-btn" data-type="adnominal">連体修飾語</button>
+                <button class="mark-btn" data-type="adverb">状語</button>
+                <button class="mark-btn" data-type="particle">助詞</button>
+            </div>
+            <div class="lexical-marks">
+                <span class="toolbar-label">词法成分:</span>
+                <button class="mark-btn" data-type="noun">名詞</button>
+                <button class="mark-btn" data-type="verb">動詞</button>
+                <button class="mark-btn" data-type="adjective">形容詞</button>
+                <button class="mark-btn" data-type="na-adjective">形容動詞</button>
+                <button class="mark-btn" data-type="adverb-lex">副詞</button>
+                <button class="mark-btn" data-type="conjunction">接続詞</button>
+                <button class="mark-btn" data-type="interjection">感動詞</button>
+                <button class="mark-btn" data-type="auxiliary">助動詞</button>
+                <button class="mark-btn" data-type="grammar-word">語法詞</button>
+            </div>
+            <div class="clause-marks">
+                <span class="toolbar-label">小句标记:</span>
+                <button class="clause-btn" data-color="primary">主句</button>
+                <button class="clause-btn" data-color="secondary">従属句</button>
+                <button class="clause-btn" data-color="tertiary">連体修飾句</button>
+                <button class="clause-btn" data-color="quaternary">連用修飾句</button>
+                <button class="clause-btn" data-color="quinary">条件句</button>
+                <button class="clause-btn" data-color="senary">理由句</button>
+                <button class="clear-btn" onclick="clearMarks()">清除标记</button>
+            </div>
+        </div>
+
+        <!-- 输入区域 -->
+        <div class="input-section">
+            <div class="input-group">
+                <label for="vocabularyInput">单词笔记</label>
+                <div class="vocabulary-container" id="vocabularyContainer">
+                    <div class="vocabulary-header">
+                        <button class="btn-add-word" onclick="addVocabularyItem()">+ 添加单词</button>
+                    </div>
+                    <div class="vocabulary-table-container" id="vocabulary-table-container">
+                        <!-- 单词表格将在这里动态生成 -->
+                    </div>
+                    <div class="vocabulary-empty-state" id="vocabulary-empty-state" style="display: none;">
+                        暂无单词，点击上方按钮添加
+                    </div>
+                </div>
+            </div>
+            <div class="input-group">
+                <label for="grammarInput">语法笔记</label>
+                <div class="rich-editor" id="grammarInput" contenteditable="true" placeholder="输入语法解释和笔记..."></div>
+            </div>
+        </div>
+
+        </div>
+    </div>
+
+    <!-- 导出预览模态框 -->
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3>导出预览</h3>
+            <div class="export-options">
+                <label><input type="radio" name="exportMode" value="card" checked onchange="updatePreview()"> 卡片模式</label>
+                <label><input type="radio" name="exportMode" value="long" onchange="updatePreview()"> 长图模式</label>
+            </div>
+            <div class="export-preview" id="exportPreview"></div>
+            <button class="btn-primary" onclick="downloadImage()">下载图片</button>
+        </div>
+    </div>
+
+    <!-- 单词编辑模态框 -->
+    <div id="vocabularyEditModal" class="modal">
+        <div class="modal-content vocabulary-edit-modal">
+            <div class="modal-header">
+                <h3>编辑单词</h3>
+                <span class="close" onclick="closeVocabularyEditModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="vocabularyEditForm">
+                    <div class="form-group">
+                        <label for="editKanji">汉字</label>
+                        <input type="text" id="editKanji" placeholder="请输入汉字">
+                    </div>
+                    <div class="form-group">
+                        <label for="editKana">假名</label>
+                        <input type="text" id="editKana" placeholder="请输入假名">
+                    </div>
+                    <div class="form-group">
+                        <label for="editPartOfSpeech">词性</label>
+                        <input type="text" id="editPartOfSpeech" placeholder="请输入词性">
+                    </div>
+                    <div class="form-group">
+                        <label for="editTranslation">翻译</label>
+                        <input type="text" id="editTranslation" placeholder="请输入翻译">
+                    </div>
+                    <div class="form-group">
+                        <label for="editMemoryTip">记忆法</label>
+                        <textarea id="editMemoryTip" placeholder="请输入记忆法（可选）" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeVocabularyEditModal()">取消</button>
+                <button class="btn-primary" onclick="saveVocabularyEdit()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 快捷键帮助模态框 -->
+    <div id="shortcutsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>快捷键说明</h2>
+            <div class="shortcuts-list">
+                <p><strong>Ctrl + Enter</strong> - 提交新句子</p>
+                <p><strong>Escape</strong> - 取消/关闭表单</p>
+                <p><strong>←/→</strong> - 切换句子</p>
+                <p><strong>Delete</strong> - 删除当前句子</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 云同步设置模态框 -->
+    <div id="cloudSyncModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCloudSyncModal()">&times;</span>
+            <h2>☁️ 云同步设置</h2>
+            <div class="cloud-sync-content">
+                <div class="sync-status" id="syncStatus">
+                    <p>状态：<span id="syncStatusText">未配置</span></p>
+                </div>
+                
+                <div class="sync-setup" id="syncSetup">
+                    <h3>首次设置</h3>
+                    <div class="input-group">
+                        <label for="githubToken">GitHub Personal Access Token:</label>
+                        <input type="password" id="githubToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
+                        <small>需要 'gist' 权限，<a href="https://github.com/settings/tokens/new?scopes=gist&description=Japanese%20Learning%20App" target="_blank">点击获取</a></small>
+                    </div>
+                    <div class="sync-actions">
+                        <button class="btn-primary" onclick="setupCloudSync()">创建云端数据</button>
+                        <button class="btn-secondary" onclick="connectToExistingGist()">连接已有数据</button>
+                    </div>
+                </div>
+                
+                <div class="sync-connect" id="syncConnect" style="display: none;">
+                    <h3>连接已有数据</h3>
+                    <div class="input-group">
+                        <label for="syncCode">同步码:</label>
+                        <input type="text" id="syncCode" placeholder="输入从其他设备获取的同步码">
+                    </div>
+                    <div class="sync-actions">
+                        <button class="btn-primary" onclick="connectWithSyncCode()">连接</button>
+                        <button class="btn-secondary" onclick="showSyncSetup()">返回</button>
+                    </div>
+                </div>
+                
+                <div class="sync-manage" id="syncManage" style="display: none;">
+                    <h3>同步管理</h3>
+                    <div class="sync-info">
+                        <p>同步码：<code id="currentSyncCode"></code> <button class="btn-copy" onclick="copySyncCode()">复制</button></p>
+                        <p>最后同步：<span id="lastSyncTime">从未</span></p>
+                    </div>
+                    <div class="sync-actions">
+                        <button class="btn-primary" onclick="manualSync()">立即同步</button>
+                        <button class="btn-secondary" onclick="downloadFromCloud()">从云端下载</button>
+                        <button class="btn-info" onclick="showVersionHistory()">版本历史</button>
+                        <button class="btn-danger" onclick="disconnectCloudSync()">断开连接</button>
+                    </div>
+                    
+                    <div class="version-history" id="versionHistory" style="display: none;">
+                        <h4>📋 版本历史</h4>
+                        <div class="version-list" id="versionList">
+                            <p class="loading">正在加载版本历史...</p>
+                        </div>
+                        <div class="version-actions">
+                            <button class="btn-secondary" onclick="hideVersionHistory()">关闭</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js?v=1756044500"></script>
+</body>
+</html>
